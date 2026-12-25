@@ -30,9 +30,13 @@ set(EMBERKV_ENGINE_SOURCES
   ${CMAKE_CURRENT_SOURCE_DIR}/src/index.c
   ${CMAKE_CURRENT_SOURCE_DIR}/src/buffer.c
   ${CMAKE_CURRENT_SOURCE_DIR}/src/format.c
-  ${CMAKE_CURRENT_SOURCE_DIR}/src/batch.c)
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/batch.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/paths.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/status.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/manifest.c)
+set(EMBERKV_PLATFORM_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/platform_win32.c)
 
-add_library(emberkv ${EMBERKV_ENGINE_SOURCES})
+add_library(emberkv ${EMBERKV_ENGINE_SOURCES} ${EMBERKV_PLATFORM_SOURCES})
 target_include_directories(emberkv PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
@@ -40,7 +44,7 @@ target_compile_definitions(emberkv PRIVATE EMBERKV_BUILDING)
 if(BUILD_SHARED_LIBS)
   target_compile_definitions(emberkv PUBLIC EMBERKV_SHARED)
 endif()
-target_link_libraries(emberkv PRIVATE $<BUILD_INTERFACE:emberkv_flags>)
+target_link_libraries(emberkv PRIVATE $<BUILD_INTERFACE:emberkv_flags> bcrypt)
 
 if(EMBERKV_BUILD_TESTS)
   enable_testing()
