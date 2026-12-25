@@ -40,7 +40,7 @@ static ember_status verify_open_segment(const ekv_segment *segment, bool is_acti
         return report_damage(report, segment->id, result.valid_end);
     }
     report->torn_tail_bytes = segment->size - result.valid_end;
-    report->clean_close = !result.is_damaged && (result.ends_with_close_marker || result.frames == 0);
+    report->clean_close = !result.is_damaged && (result.ends_with_close_marker || report->frames == 0);
     return EMBER_OK;
 }
 

@@ -171,8 +171,9 @@ static ember_status discard_tail(ember_db *db, ekv_segment *segment, uint64_t va
 
 static ember_status finish_active_segment(ember_db *db, ekv_segment *segment, const ekv_replay_result *result)
 {
-    db->opened_after_clean_close = !result->is_damaged && (result->ends_with_close_marker || result->frames == 0);
-    db->needs_close_marker = result->frames > 0 && !result->ends_with_close_marker;
+    bool holds_nothing = result->frames == 0 && db->segments.count == 1;
+    db->opened_after_clean_close = !result->is_damaged && (result->ends_with_close_marker || holds_nothing);
+    db->needs_close_marker = !result->ends_with_close_marker && !holds_nothing;
     if (db->options.read_only || db->opened_after_clean_close) {
         return EMBER_OK;
     }
