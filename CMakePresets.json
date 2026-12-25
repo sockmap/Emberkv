@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    { "name": "release", "generator": "Visual Studio 17 2022", "architecture": "x64", "binaryDir": "${sourceDir}/build" },
+    { "name": "asan", "inherits": "release", "binaryDir": "${sourceDir}/build-asan", "cacheVariables": { "EMBERKV_ASAN": "ON" } },
+    { "name": "analyze", "inherits": "release", "binaryDir": "${sourceDir}/build-analyze", "cacheVariables": { "EMBERKV_ANALYZE": "ON", "EMBERKV_BUILD_TESTS": "OFF" } }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release", "configuration": "Release" },
+    { "name": "asan", "configurePreset": "asan", "configuration": "RelWithDebInfo" },
+    { "name": "analyze", "configurePreset": "analyze", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "release", "configurePreset": "release", "configuration": "Release", "output": { "outputOnFailure": true }, "execution": { "jobs": 3 } },
+    { "name": "asan", "configurePreset": "asan", "configuration": "RelWithDebInfo", "output": { "outputOnFailure": true }, "execution": { "jobs": 3 } }
+  ]
+}

@@ -39,3 +39,10 @@ if(EMBERKV_BUILD_CLI)
     -DEMBERKV=$<TARGET_FILE:emberkv_cli> -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}
     -P ${CMAKE_CURRENT_SOURCE_DIR}/cli_test.cmake)
 endif()
+
+if(EMBERKV_ASAN)
+  get_filename_component(compiler_dir "${CMAKE_C_COMPILER}" DIRECTORY)
+  get_property(all_tests DIRECTORY PROPERTY TESTS)
+  set_tests_properties(${all_tests} PROPERTIES
+    ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${compiler_dir}")
+endif()
