@@ -27,12 +27,19 @@ endif()
 set(EMBERKV_ENGINE_SOURCES
   ${CMAKE_CURRENT_SOURCE_DIR}/src/crc32c.c
   ${CMAKE_CURRENT_SOURCE_DIR}/src/siphash.c
-  ${CMAKE_CURRENT_SOURCE_DIR}/src/index.c)
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/index.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/buffer.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/format.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/batch.c)
 
 add_library(emberkv ${EMBERKV_ENGINE_SOURCES})
 target_include_directories(emberkv PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
+target_compile_definitions(emberkv PRIVATE EMBERKV_BUILDING)
+if(BUILD_SHARED_LIBS)
+  target_compile_definitions(emberkv PUBLIC EMBERKV_SHARED)
+endif()
 target_link_libraries(emberkv PRIVATE $<BUILD_INTERFACE:emberkv_flags>)
 
 if(EMBERKV_BUILD_TESTS)
