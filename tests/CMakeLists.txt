@@ -6,3 +6,4 @@ function(emberkv_add_test name)
 endfunction()
 
 emberkv_add_test(test_checksums)
+emberkv_add_test(test_index)
