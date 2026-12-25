@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-labelledby="title">
+  <title id="title">Emberkv</title>
+  <rect width="520" height="140" rx="18" fill="#1E1B18"/>
+  <g transform="translate(28 22)">
+    <rect x="0" y="76" width="84" height="18" rx="5" fill="#4A4038"/>
+    <rect x="0" y="52" width="84" height="18" rx="5" fill="#8C3A24"/>
+    <path d="M5 46 H79 A5 5 0 0 0 84 41 V33 A5 5 0 0 0 79 28 H66 L58 36 L49 28 L40 36 L31 28 L23 36 L15 28 H5 A5 5 0 0 0 0 33 V41 A5 5 0 0 0 5 46 Z" fill="#F2542D"/>
+    <rect x="37" y="12" width="10" height="10" rx="2" transform="rotate(45 42 17)" fill="#F5B841"/>
+    <rect x="61" y="4" width="6" height="6" rx="1.5" transform="rotate(45 64 7)" fill="#F5B841"/>
+  </g>
+  <g font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif">
+    <text x="140" y="76" font-size="50" font-weight="600" letter-spacing="-1" fill="#EDE6DB">ember<tspan fill="#F2542D">kv</tspan></text>
+    <text x="142" y="106" font-size="17" fill="#B5AA9D">A small store that keeps its word.</text>
+  </g>
+</svg>
