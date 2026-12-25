@@ -1,4 +1,4 @@
-add_library(emberkv_test_support STATIC support/scratch.c)
+add_library(emberkv_test_support STATIC support/scratch.c support/model.c)
 target_link_libraries(emberkv_test_support PRIVATE emberkv_flags PUBLIC emberkv)
 target_include_directories(emberkv_test_support PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/src)
 
@@ -13,3 +13,4 @@ emberkv_add_test(test_index)
 emberkv_add_test(test_format)
 emberkv_add_test(test_platform)
 emberkv_add_test(test_store)
+emberkv_add_test(test_model)
