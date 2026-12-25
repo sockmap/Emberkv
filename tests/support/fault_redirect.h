@@ -1,0 +1,12 @@
+#ifndef EKV_TEST_FAULT_REDIRECT_H
+#define EKV_TEST_FAULT_REDIRECT_H
+
+#define ekv_platform_open ekv_fault_open
+#define ekv_platform_close ekv_fault_close
+#define ekv_platform_write_at ekv_fault_write_at
+#define ekv_platform_truncate ekv_fault_truncate
+#define ekv_platform_flush ekv_fault_flush
+#define ekv_platform_replace ekv_fault_replace
+#define ekv_platform_delete ekv_fault_delete
+
+#endif
