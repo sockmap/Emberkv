@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.21)
+project(emberkv VERSION 1.0.0 DESCRIPTION "Embeddable crash-safe key-value store" LANGUAGES C)
+
+if(NOT WIN32 OR NOT MSVC)
+  message(FATAL_ERROR "Emberkv currently ships only a Windows platform layer and is tested only with MSVC.")
+endif()
+
+option(EMBERKV_BUILD_TESTS "Build the test suite" ${PROJECT_IS_TOP_LEVEL})
+option(EMBERKV_ASAN "Build everything with AddressSanitizer" OFF)
+option(EMBERKV_ANALYZE "Run the MSVC static analyser during the build" OFF)
+
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+add_library(emberkv_flags INTERFACE)
+target_compile_options(emberkv_flags INTERFACE /W4 /WX /utf-8)
+target_compile_definitions(emberkv_flags INTERFACE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+if(EMBERKV_ASAN)
+  target_compile_options(emberkv_flags INTERFACE /fsanitize=address /Zi)
+  target_link_options(emberkv_flags INTERFACE /INCREMENTAL:NO /DEBUG)
+endif()
+if(EMBERKV_ANALYZE)
+  target_compile_options(emberkv_flags INTERFACE /analyze)
+endif()
+
+set(EMBERKV_ENGINE_SOURCES
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/crc32c.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/siphash.c)
+
+add_library(emberkv ${EMBERKV_ENGINE_SOURCES})
+target_link_libraries(emberkv PRIVATE $<BUILD_INTERFACE:emberkv_flags>)
+
+if(EMBERKV_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests)
+endif()
