@@ -33,7 +33,13 @@ set(EMBERKV_ENGINE_SOURCES
   ${CMAKE_CURRENT_SOURCE_DIR}/src/batch.c
   ${CMAKE_CURRENT_SOURCE_DIR}/src/paths.c
   ${CMAKE_CURRENT_SOURCE_DIR}/src/status.c
-  ${CMAKE_CURRENT_SOURCE_DIR}/src/manifest.c)
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/manifest.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/segment.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/recovery.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/store.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/iterator.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/compact.c
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/verify.c)
 set(EMBERKV_PLATFORM_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/platform_win32.c)
 
 add_library(emberkv ${EMBERKV_ENGINE_SOURCES} ${EMBERKV_PLATFORM_SOURCES})
@@ -47,6 +53,9 @@ endif()
 target_link_libraries(emberkv PRIVATE $<BUILD_INTERFACE:emberkv_flags> bcrypt)
 
 if(EMBERKV_BUILD_TESTS)
+  if(BUILD_SHARED_LIBS)
+    message(FATAL_ERROR "The tests reach internal functions; configure with -DEMBERKV_BUILD_TESTS=OFF for a DLL.")
+  endif()
   enable_testing()
   add_subdirectory(tests)
 endif()
