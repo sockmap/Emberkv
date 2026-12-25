@@ -33,3 +33,9 @@ emberkv_add_test(test_model emberkv)
 emberkv_add_test(test_recovery emberkv truncation bitflips damage)
 emberkv_add_test(test_faults emberkv_with_faults halt drop zero once)
 emberkv_add_test(test_crash emberkv_with_faults)
+
+if(EMBERKV_BUILD_CLI)
+  add_test(NAME test_cli COMMAND ${CMAKE_COMMAND}
+    -DEMBERKV=$<TARGET_FILE:emberkv_cli> -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/cli_test.cmake)
+endif()

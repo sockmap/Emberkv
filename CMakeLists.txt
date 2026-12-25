@@ -52,6 +52,16 @@ if(BUILD_SHARED_LIBS)
 endif()
 target_link_libraries(emberkv PRIVATE $<BUILD_INTERFACE:emberkv_flags> bcrypt)
 
+add_library(emberkv::emberkv ALIAS emberkv)
+
+option(EMBERKV_BUILD_CLI "Build the emberkv command line tool" ${PROJECT_IS_TOP_LEVEL})
+if(EMBERKV_BUILD_CLI)
+  add_executable(emberkv_cli
+    cli/main.c cli/arguments.c cli/report.c cli/commands.c cli/bench.c cli/terminal_win32.c)
+  set_target_properties(emberkv_cli PROPERTIES OUTPUT_NAME emberkv RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
+  target_link_libraries(emberkv_cli PRIVATE emberkv_flags emberkv)
+endif()
+
 if(EMBERKV_BUILD_TESTS)
   if(BUILD_SHARED_LIBS)
     message(FATAL_ERROR "The tests reach internal functions; configure with -DEMBERKV_BUILD_TESTS=OFF for a DLL.")
