@@ -23,10 +23,17 @@ void ekv_index_init(ekv_index *index, ekv_hash_seed seed)
     index->seed = seed;
 }
 
+static void release_slot(ekv_slot *slot)
+{
+    ekv_entry *entry = slot->entry;
+    slot->entry = NULL;
+    free(entry);
+}
+
 void ekv_index_destroy(ekv_index *index)
 {
     for (size_t i = 0; i < index->capacity; ++i) {
-        free(index->slots[i].entry);
+        release_slot(&index->slots[i]);
     }
     free(index->slots);
     index->slots = NULL;

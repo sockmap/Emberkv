@@ -121,13 +121,20 @@ ember_status ember_iterator_next(ember_iterator *iterator, const void **out_key,
     return EMBER_NOT_FOUND;
 }
 
+static void release_key(iterator_key *key)
+{
+    uint8_t *data = key->data;
+    key->data = NULL;
+    free(data);
+}
+
 void ember_iterator_destroy(ember_iterator *iterator)
 {
     if (!iterator) {
         return;
     }
     for (size_t i = 0; i < iterator->count; ++i) {
-        free(iterator->keys[i].data);
+        release_key(&iterator->keys[i]);
     }
     free(iterator->keys);
     ember_free(iterator->value);
