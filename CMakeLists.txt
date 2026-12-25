@@ -62,6 +62,8 @@ if(EMBERKV_BUILD_CLI)
   target_link_libraries(emberkv_cli PRIVATE emberkv_flags emberkv)
 endif()
 
+include(cmake/Install.cmake)
+
 if(EMBERKV_BUILD_TESTS)
   if(BUILD_SHARED_LIBS)
     message(FATAL_ERROR "The tests reach internal functions; configure with -DEMBERKV_BUILD_TESTS=OFF for a DLL.")
